@@ -1,0 +1,55 @@
+#define MOTION_PERIOD 3.5
+#define MOTION_DX 1
+#define MOTION_DY -1
+#define MOTION_DIM 140 86 60 55
+#define MOTION_LIT 140 86 60 225
+#define TITLE_FONT "Serif"
+#define INK_RGBA "73 61 49 255"
+#define ACCENT_RGBA "140 86 60 255"
+#define BG 221 210 187 255
+#define PANEL 246 239 223 255
+#define INK 73 61 49 255
+#define MUTED 140 120 99 255
+#define ACCENT 140 86 60 255
+#define ENTRY_STYLE "font=Sans font_size=12 color=#493d31ff wrap=none"
+#define GUIDE_STYLE "font=Sans font_size=12 color=#8c7863ff wrap=none"
+#define DIAL_FILE "eternity_folio_dial.svg"
+#define WORLD_FILE "eternity_folio_world.svg"
+#define BRASS 178 139 85 255
+#define EDGE 201 185 156 255
+images {
+ image: "eternity_motion.svg" COMP;
+ image: "eternity_display.svg" COMP;
+ image: WORLD_FILE COMP;
+ image: "eternity_panel.svg" COMP;
+ image: "eternity_button.svg" COMP;
+ image: "eternity_hover.svg" COMP;
+ image: "eternity_pressed.svg" COMP;
+ image: "eternity_window.svg" COMP;
+ image: "eternity_header.svg" COMP;
+ image: "eternity_icon_menu.svg" COMP;
+ image: "eternity_icon_minimize.svg" COMP;
+ image: "eternity_icon_maximize.svg" COMP;
+ image: "eternity_icon_close.svg" COMP;
+ image: "eternity_icon_grip.svg" COMP;
+ image: "eternity_icon_clock.svg" COMP;
+ image: "eternity_icon_alarm.svg" COMP;
+ image: "eternity_icon_world.svg" COMP;
+ image: "eternity_icon_add.svg" COMP;
+ image: "eternity_icon_info.svg" COMP;
+ image: "eternity_icon_power.svg" COMP;
+ image: "eternity_icon_digital.svg" COMP;
+ image: "eternity_icon_analogue.svg" COMP;
+ image: "eternity_icon_moon.svg" COMP;
+ image: "eternity_icon_leaf.svg" COMP;
+ image: "eternity_icon_play.svg" COMP;
+ image: "eternity_icon_stop.svg" COMP;
+ image: "eternity_icon_sun.svg" COMP;
+
+ vector: DIAL_FILE;
+ vector: "eternity_hour.svg";
+ vector: "eternity_minute.svg";
+ vector: "eternity_second.svg";
+ vector: "eternity_pin.svg";
+}
+#include "../shared/eternity_common.edc"

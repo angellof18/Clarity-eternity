@@ -1,0 +1,9 @@
+part { name: "alert_glow"; type: RECT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0;
+#ifdef ETERNITY_WINDOW_ALERT
+  rel.to: "background";
+#endif
+  offset_scale: 1; color: 0 0 0 0;
+  rel1.offset: 16 2; rel2 { relative: 1 0; offset: -17 4; } }
+ description { state: "lit" 0.0; inherit: "default" 0.0; color: BRASS; }
+}

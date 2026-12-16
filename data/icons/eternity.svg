@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Eternity mantel clock</title>
+  <defs>
+    <linearGradient id="case" x2=".72" y2="1">
+      <stop stop-color="#676958"/>
+      <stop offset=".48" stop-color="#343d39"/>
+      <stop offset="1" stop-color="#192329"/>
+    </linearGradient>
+    <linearGradient id="brass" x2=".33" y2="1">
+      <stop stop-color="#fff0c4"/>
+      <stop offset=".32" stop-color="#ceb58a"/>
+      <stop offset=".65" stop-color="#7c684b"/>
+      <stop offset="1" stop-color="#b79b6d"/>
+    </linearGradient>
+    <radialGradient id="dial" cx=".39" cy=".32" r=".72">
+      <stop stop-color="#347e84"/>
+      <stop offset=".67" stop-color="#205260"/>
+      <stop offset="1" stop-color="#102e40"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="128" cy="229" rx="104" ry="10" fill="#121a20" opacity=".25"/>
+  <path d="M42 210v-91a86 86 0 0 1 172 0v91Z"
+        fill="url(#case)" stroke="#202825" stroke-width="4"/>
+  <path d="M49 200v-81a79 79 0 0 1 158 0v81"
+        fill="none" stroke="#e9d7a9" stroke-opacity=".3" stroke-width="2"/>
+  <circle cx="128" cy="123" r="72" fill="#202725"/>
+  <circle cx="128" cy="119" r="71" fill="url(#brass)" stroke="#4a4031" stroke-width="2"/>
+  <circle cx="128" cy="119" r="61" fill="url(#dial)" stroke="#443c31" stroke-width="3"/>
+  <circle cx="128" cy="119" r="56" fill="none" stroke="#e9d8b1" stroke-opacity=".3"/>
+  <g fill="none" stroke="#f0dfb6" stroke-linecap="round">
+    <path d="M128 70v8m0 82v8M79 119h8m82 0h8" stroke-width="5"/>
+    <path d="m103.5 76.6 2.5 4.3m44 76.2 2.5 4.3m-66.9-66.9 4.3 2.5m76.2 44 4.3 2.5
+             m-17.9-66.9-2.5 4.3m-44 76.2-2.5 4.3m66.9-66.9-4.3 2.5m-76.2 44-4.3 2.5"
+          stroke-width="2.5" opacity=".75"/>
+    <path d="m105 100 23 19" stroke-width="8"/>
+    <path d="m128 119 34-23" stroke-width="5"/>
+  </g>
+  <circle cx="128" cy="119" r="6" fill="url(#brass)" stroke="#443c31" stroke-width="2"/>
+  <rect x="25" y="199" width="206" height="28" rx="9" fill="url(#case)" stroke="#202825" stroke-width="4"/>
+  <path d="M35 205h186" stroke="url(#brass)" stroke-width="3" stroke-linecap="round"/>
+</svg>

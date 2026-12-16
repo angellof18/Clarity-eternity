@@ -1,0 +1,16 @@
+Translation sources
+===================
+
+Update the template with:
+  meson compile -C build eternity-pot
+
+Create a catalog with:
+  msginit --input=po/eternity.pot --locale=<language> --output-file=po/<language>.po
+
+Add the language code to LINGUAS, then reconfigure and rebuild Meson.
+To merge source changes into existing catalogs:
+  meson compile -C build eternity-update-po
+
+Keep printf conversion specifiers in translated messages, and retain strftime
+conversion specifiers in date formats. Theme IDs, timezone IDs, and user-entered
+clock labels are not translated. Theme display names may be translated.

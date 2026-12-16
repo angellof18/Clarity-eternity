@@ -1,0 +1,10 @@
+program { name: "alert_rise"; action: STATE_SET "lit" 0.0; target: "alert_glow";
+ transition: SINUSOIDAL 0.55; after: "alert_fall"; }
+program { name: "alert_fall"; action: STATE_SET "default" 0.0; target: "alert_glow";
+ transition: SINUSOIDAL 0.75; after: "alert_rise"; }
+program { signal: "eternity,alarm,ring"; source: "eternity"; action: ACTION_STOP;
+ target: "alert_rise"; target: "alert_fall"; after: "alert_rise"; }
+program { signal: "eternity,alarm,quiet"; source: "eternity"; action: ACTION_STOP;
+ target: "alert_rise"; target: "alert_fall"; after: "alert_rest"; }
+program { name: "alert_rest"; action: STATE_SET "default" 0.0; target: "alert_glow";
+ transition: SINUSOIDAL 0.15; }

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Eternity
+GenericName=World Clock
+Comment=Themed world clocks
+Exec=eternity
+TryExec=eternity
+Icon=eternity
+Categories=Utility;Clock;
+Keywords=clock;time;timezone;world;
+StartupNotify=true
+StartupWMClass=eternity
+Terminal=false

@@ -1,0 +1,340 @@
+efl_version: 1 26;
+#ifndef UI_FONT
+#define UI_FONT "Sans"
+#endif
+#ifndef UI_FONT_BOLD
+#define UI_FONT_BOLD "Sans:style=Bold"
+#endif
+#ifndef MONO_FONT
+#define MONO_FONT "Monospace"
+#endif
+#ifndef T_SELECTED
+#define T_SELECTED ACCENT
+#endif
+/* Color hooks. The defaults reproduce the original artwork exactly; a theme
+ * may define any of these before including this file (see clarity/). */
+#ifndef T_WINDOW
+#define T_WINDOW 255 255 255 255
+#endif
+#ifndef T_PANEL
+#define T_PANEL 255 255 255 255
+#endif
+#ifndef T_WELL
+#define T_WELL 255 255 255 255
+#endif
+#ifndef T_WELL_FOCUS
+#define T_WELL_FOCUS 255 255 255 255
+#endif
+#ifndef T_BUTTON
+#define T_BUTTON 255 255 255 255
+#endif
+#ifndef T_BUTTON_HOVER
+#define T_BUTTON_HOVER 255 255 255 255
+#endif
+#ifndef T_BUTTON_PRESSED
+#define T_BUTTON_PRESSED 255 255 255 255
+#endif
+#ifndef T_ITEM
+#define T_ITEM 255 255 255 255
+#endif
+#ifndef T_ITEM_SELECTED
+#define T_ITEM_SELECTED 255 255 255 255
+#endif
+#ifndef T_THUMB
+#define T_THUMB 255 255 255 255
+#endif
+#ifndef T_TEXT
+#define T_TEXT 255 255 255 255
+#endif
+#ifndef T_TEXT_GUIDE
+#define T_TEXT_GUIDE 255 255 255 255
+#endif
+#ifndef SELECTION
+#define SELECTION MUTED
+#endif
+#ifndef ICON_HOVER
+#define ICON_HOVER BRASS
+#endif
+#ifndef DECOR_BAR
+#define DECOR_BAR BRASS
+#endif
+images { image: "eternity_window_shadow.png" COMP; }
+collections {
+group { name: "eternity/tab/content";
+ parts {
+  // Swallow colours do not tint external widgets. Animate their clipper instead.
+  part { name: "fade"; type: RECT; mouse_events: 0;
+   description { state: "default" 0.0; color: 255 255 255 255; }
+   description { state: "hidden" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+  }
+  part { name: "eternity.content"; type: SWALLOW; clip_to: "fade";
+   description { state: "default" 0.0; }
+  }
+ }
+ programs {
+  program { name: "fade_out"; signal: "eternity,tab,out"; source: "eternity";
+   action: STATE_SET "hidden" 0.0; target: "fade";
+   transition: SINUSOIDAL 0.18; after: "hidden";
+  }
+  program { name: "hidden"; action: SIGNAL_EMIT "eternity,tab,hidden" "eternity"; }
+  program { name: "fade_in"; signal: "eternity,tab,in"; source: "eternity";
+   action: STATE_SET "default" 0.0; target: "fade";
+   transition: SINUSOIDAL 0.18; after: "shown";
+  }
+  program { name: "shown"; action: SIGNAL_EMIT "eternity,tab,shown" "eternity"; }
+  program { name: "reset"; signal: "eternity,tab,reset"; source: "eternity";
+   action: ACTION_STOP; target: "fade_out"; target: "fade_in";
+   target: "hidden"; target: "shown"; after: "restore";
+  }
+  program { name: "restore"; action: STATE_SET "default" 0.0; target: "fade"; }
+ }
+}
+
+group { name: "eternity/window"; min: 360 300; parts {
+part { name: "eternity.shadow"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0;
+  image.normal: "eternity_window_shadow.png";
+  image.border: 96 96 96 96; image.border_scale: 1; image.border_scale_by: 0.5;
+ }
+ description { state: "maximized" 0.0; inherit: "default" 0.0; visible: 0; }
+}
+part { name: "maximized.fill"; type: RECT; mouse_events: 0;
+ description { state: "default" 0.0; visible: 0; }
+ description { state: "maximized" 0.0; color: BG; }
+}
+part { name: "background"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: T_WINDOW;
+  rel1.offset: 8 5; rel2.offset: -9 -13;
+  image { normal: "eternity_window.svg"; border: 24 24 56 24; }
+   }
+ description { state: "maximized" 0.0; inherit: "default" 0.0;
+  rel1.offset: 0 0; rel2.offset: -1 -1; }
+}
+part { name: "header"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; visible: 0; offset_scale: 1; color: 255 255 255 255;
+  image { normal: "eternity_header.svg"; border: 16 16 16 16; }
+  rel1.offset: 5 5; rel2 { relative: 1 0; offset: -6 49; } } }
+#include "eternity_motion_parts.edc"
+#define ETERNITY_WINDOW_ALERT
+#include "eternity_alert_parts.edc"
+#undef ETERNITY_WINDOW_ALERT
+part { name: "drag"; type: RECT; scale: 1; mouse_events: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: 0 0 0 0;
+ rel1 { relative: 0 0; offset: 54 0; }
+ rel2 { relative: 1 0; offset: -130 49; } } }
+part { name: "title"; type: TEXT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: INK;
+ rel1 { relative: 0 0; offset: 60 0; }
+ rel2 { relative: 1 0; offset: -130 49; }
+ text { text: "ETERNITY"; font: TITLE_FONT; size: 14; align: 0 0.5; ellipsis: 1.0; } } }
+part { name: "menu"; type: IMAGE; scale: 1; mouse_events: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: 255 255 255 0; image { normal: "eternity_hover.svg"; border: 10 10 10 10; }
+ rel1 { relative: 0 0; offset: 8 4; }
+ rel2 { relative: 0 0; offset: 48 39; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+ description { state: "pressed" 0.0; inherit: "hover" 0.0; image.normal: "eternity_pressed.svg"; } }
+
+part { name: "menu-text"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: INK;
+  image { normal: "eternity_icon_menu.svg";  }
+  rel1.offset: 18 14; rel2 { relative: 0 0; offset: 37 33; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: ACCENT; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; color: BRASS; } }
+part { name: "minimize"; type: IMAGE; scale: 1; mouse_events: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: 255 255 255 0; image { normal: "eternity_hover.svg"; border: 10 10 10 10; }
+ rel1 { relative: 1 0; offset: -126 4; }
+ rel2 { relative: 1 0; offset: -86 39; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+ description { state: "pressed" 0.0; inherit: "hover" 0.0; image.normal: "eternity_pressed.svg"; } }
+
+part { name: "minimize-text"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: INK;
+  image { normal: "eternity_icon_minimize.svg";  }
+  rel1 { relative: 1 0; offset: -116 14; } rel2 { relative: 1 0; offset: -97 33; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: ACCENT; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; color: BRASS; } }
+part { name: "maximize"; type: IMAGE; scale: 1; mouse_events: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: 255 255 255 0; image { normal: "eternity_hover.svg"; border: 10 10 10 10; }
+ rel1 { relative: 1 0; offset: -84 4; }
+ rel2 { relative: 1 0; offset: -44 39; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+ description { state: "pressed" 0.0; inherit: "hover" 0.0; image.normal: "eternity_pressed.svg"; } }
+
+part { name: "maximize-text"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: INK;
+  image { normal: "eternity_icon_maximize.svg";  }
+  rel1 { relative: 1 0; offset: -74 14; } rel2 { relative: 1 0; offset: -55 33; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: ACCENT; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; color: BRASS; } }
+part { name: "close"; type: IMAGE; scale: 1; mouse_events: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: 255 255 255 0; image { normal: "eternity_hover.svg"; border: 10 10 10 10; }
+ rel1 { relative: 1 0; offset: -42 4; }
+ rel2 { relative: 1 0; offset: -2 39; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+ description { state: "pressed" 0.0; inherit: "hover" 0.0; image.normal: "eternity_pressed.svg"; } }
+
+part { name: "close-text"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: INK;
+  image { normal: "eternity_icon_close.svg";  }
+  rel1 { relative: 1 0; offset: -32 14; } rel2 { relative: 1 0; offset: -13 33; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: ACCENT; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; color: BRASS; } }
+part { name: "eternity.content"; type: SWALLOW; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; rel1.offset: 14 64; rel2.offset: -15 -20; } }
+part { name: "grip"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: MUTED;
+  image { normal: "eternity_icon_grip.svg";  }
+  rel1 { relative: 1 1; offset: -22 -22; } rel2.offset: -4 -4; } }
+part { name: "resize"; type: RECT; scale: 1; mouse_events: 1;
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: 0 0 0 0;
+ rel1 { relative: 1 1; offset: -22 -22; }
+ rel2 { relative: 1 1; offset: -1 -1; } } }
+} programs {
+program { signal: "eternity,maximized"; source: "eternity";
+ action: STATE_SET "maximized" 0.0; target: "background"; target: "eternity.shadow"; target: "maximized.fill";
+}
+program { signal: "eternity,restored"; source: "eternity";
+ action: STATE_SET "default" 0.0; target: "background"; target: "eternity.shadow"; target: "maximized.fill";
+}
+#include "eternity_motion_programs.edc"
+#include "eternity_alert_programs.edc"
+program { signal: "mouse,up,1"; source: "close"; action: STATE_SET "hover" 0.0; target: "close-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,down,1"; source: "close"; action: STATE_SET "pressed" 0.0; target: "close-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,out"; source: "close"; action: STATE_SET "default" 0.0; target: "close-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,in"; source: "close"; action: STATE_SET "hover" 0.0; target: "close-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,up,1"; source: "maximize"; action: STATE_SET "hover" 0.0; target: "maximize-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,down,1"; source: "maximize"; action: STATE_SET "pressed" 0.0; target: "maximize-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,out"; source: "maximize"; action: STATE_SET "default" 0.0; target: "maximize-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,in"; source: "maximize"; action: STATE_SET "hover" 0.0; target: "maximize-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,up,1"; source: "minimize"; action: STATE_SET "hover" 0.0; target: "minimize-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,down,1"; source: "minimize"; action: STATE_SET "pressed" 0.0; target: "minimize-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,out"; source: "minimize"; action: STATE_SET "default" 0.0; target: "minimize-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,in"; source: "minimize"; action: STATE_SET "hover" 0.0; target: "minimize-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,up,1"; source: "menu"; action: STATE_SET "hover" 0.0; target: "menu-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,down,1"; source: "menu"; action: STATE_SET "pressed" 0.0; target: "menu-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,out"; source: "menu"; action: STATE_SET "default" 0.0; target: "menu-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,in"; source: "menu"; action: STATE_SET "hover" 0.0; target: "menu-text"; transition: SINUSOIDAL 0.12; }
+
+program { signal: "mouse,in"; source: "close"; action: STATE_SET "hover" 0.0; target: "close"; transition: SINUSOIDAL 0.12; }
+program { signal: "mouse,out"; source: "close"; action: STATE_SET "default" 0.0; target: "close"; transition: SINUSOIDAL 0.12; }
+program { signal: "mouse,down,1"; source: "close"; action: STATE_SET "pressed" 0.0; target: "close"; }
+program { signal: "mouse,up,1"; source: "close"; action: STATE_SET "hover" 0.0; target: "close"; }
+
+program { signal: "mouse,in"; source: "maximize"; action: STATE_SET "hover" 0.0; target: "maximize"; transition: SINUSOIDAL 0.12; }
+program { signal: "mouse,out"; source: "maximize"; action: STATE_SET "default" 0.0; target: "maximize"; transition: SINUSOIDAL 0.12; }
+program { signal: "mouse,down,1"; source: "maximize"; action: STATE_SET "pressed" 0.0; target: "maximize"; }
+program { signal: "mouse,up,1"; source: "maximize"; action: STATE_SET "hover" 0.0; target: "maximize"; }
+
+program { signal: "mouse,in"; source: "minimize"; action: STATE_SET "hover" 0.0; target: "minimize"; transition: SINUSOIDAL 0.12; }
+program { signal: "mouse,out"; source: "minimize"; action: STATE_SET "default" 0.0; target: "minimize"; transition: SINUSOIDAL 0.12; }
+program { signal: "mouse,down,1"; source: "minimize"; action: STATE_SET "pressed" 0.0; target: "minimize"; }
+program { signal: "mouse,up,1"; source: "minimize"; action: STATE_SET "hover" 0.0; target: "minimize"; }
+
+program { signal: "mouse,in"; source: "menu"; action: STATE_SET "hover" 0.0; target: "menu"; transition: SINUSOIDAL 0.12; }
+program { signal: "mouse,out"; source: "menu"; action: STATE_SET "default" 0.0; target: "menu"; transition: SINUSOIDAL 0.12; }
+program { signal: "mouse,down,1"; source: "menu"; action: STATE_SET "pressed" 0.0; target: "menu"; }
+program { signal: "mouse,up,1"; source: "menu"; action: STATE_SET "hover" 0.0; target: "menu"; }
+
+program { signal: "mouse,clicked,1"; source: "menu"; action: SIGNAL_EMIT "eternity,menu" "eternity"; }
+program { signal: "mouse,clicked,1"; source: "minimize"; action: SIGNAL_EMIT "eternity,minimize" "eternity"; }
+program { signal: "mouse,clicked,1"; source: "maximize"; action: SIGNAL_EMIT "eternity,maximize" "eternity"; }
+program { signal: "mouse,clicked,1"; source: "close"; action: SIGNAL_EMIT "eternity,close" "eternity"; }
+program { signal: "mouse,down,1"; source: "drag"; action: SIGNAL_EMIT "eternity,move" "eternity"; }
+program { signal: "mouse,down,1,double"; source: "drag"; action: SIGNAL_EMIT "eternity,maximize" "eternity"; }
+program { signal: "mouse,down,1"; source: "resize"; action: SIGNAL_EMIT "eternity,resize" "eternity"; }
+} }
+group { name: "eternity/clock"; min: 300 166; parts {
+part { name: "surface"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: T_PANEL;
+  image { normal: "eternity_panel.svg"; border: 16 16 16 16; }
+   } }
+part { name: "accent"; type: RECT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; color: DECOR_BAR; offset_scale: 1;
+ rel1.offset: 22 0; rel2 { relative: 0 0; offset: 58 1; } } }
+part { name: "eternity.label"; type: TEXT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: INK;
+ rel1 { relative: 0 0; offset: 20 12; }
+ rel2 { relative: 1 0; offset: -46 38; }
+ text { text: "Clock"; font: UI_FONT; size: 14; align: 0 0.5; ellipsis: 1.0; } } }
+part { name: "eternity.zone"; type: TEXT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: MUTED;
+ rel1 { relative: 0 0; offset: 20 38; }
+ rel2 { relative: 1 0; offset: -20 58; }
+ text { text: "UTC"; font: UI_FONT; size: 10; align: 0 0.5; ellipsis: 1.0; } } }
+part { name: "display"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: T_WELL;
+  image { normal: "eternity_display.svg"; border: 8 8 8 8; }
+  rel1.offset: 12 64; rel2 { relative: 1 0; offset: -13 120; } } }
+part { name: "eternity.time"; type: TEXT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: ACCENT;
+ rel1 { relative: 0 0; offset: 24 68; }
+ rel2 { relative: 1 0; offset: -24 114; }
+ text { text: "00:00:00"; font: MONO_FONT; size: 32; align: 0 0.5; ellipsis: 1.0; } } }
+part { name: "eternity.date"; type: TEXT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: INK;
+ rel1 { relative: 0 0; offset: 20 124; }
+ rel2 { relative: 1 1; offset: -20 -14; }
+ text { text: ""; font: UI_FONT; size: 11; align: 0 0.5; ellipsis: 1.0; } } }
+part { name: "beat"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: MOTION_DIM;
+ image.normal: "eternity_motion.svg";
+ rel1 { relative: 1 1; offset: -32 -30; } rel2.offset: -23 -21; }
+ description { state: "tick" 0.0; inherit: "default" 0.0; color: MOTION_LIT; }
+}
+part { name: "remove-icon"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: MUTED;
+  image { normal: "eternity_icon_close.svg";  }
+  rel1 { relative: 1 0; offset: -32 14; } rel2 { relative: 1 0; offset: -17 29; } } }
+part { name: "remove"; type: RECT; scale: 1; mouse_events: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: 0 0 0 0;
+ rel1 { relative: 1 0; offset: -42 6; }
+ rel2 { relative: 1 0; offset: -6 40; } } }
+} programs {
+program { name: "beat_tick"; signal: "eternity,clock,tick"; source: "eternity";
+ action: STATE_SET "tick" 0.0; target: "beat"; after: "beat_decay"; }
+program { name: "beat_decay"; action: STATE_SET "default" 0.0; target: "beat";
+ transition: DECELERATE 0.85; }
+program { signal: "mouse,clicked,1"; source: "remove"; action: SIGNAL_EMIT "eternity,remove" "eternity"; }
+} }
+group { name: "eternity/about"; min: 300 200; parts {
+part { name: "surface"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: T_PANEL;
+  image { normal: "eternity_panel.svg"; border: 16 16 16 16; }
+   } }
+part { name: "brand"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: BRASS;
+  image { normal: "eternity_icon_clock.svg";  }
+  rel1 { relative: 0.5 0; offset: -17 12; } rel2 { relative: 0.5 0; offset: 16 45; } } }
+part { name: "name"; type: TEXT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: ACCENT;
+ rel1 { relative: 0 0; offset: 12 48; }
+ rel2 { relative: 1 0; offset: -12 92; }
+ text { text: "Eternity"; font: UI_FONT; size: 32; align: 0.5 0.5; ellipsis: 1.0; } } }
+part { name: "eternity.version"; type: TEXT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: MUTED;
+ rel1 { relative: 0 0; offset: 12 94; }
+ rel2 { relative: 1 0; offset: -12 114; }
+ text { text: ""; font: UI_FONT; size: 11; align: 0.5 0.5; ellipsis: 1.0; } } }
+part { name: "description"; type: TEXT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: INK;
+ rel1 { relative: 0 0; offset: 12 120; }
+ rel2 { relative: 1 0; offset: -12 146; }
+ text { text: "A little time, everywhere."; font: UI_FONT; size: 13; align: 0.5 0.5; ellipsis: 1.0; } } }
+part { name: "credits"; type: TEXT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: MUTED;
+ rel1 { relative: 0 0; offset: 8 150; }
+ rel2 { relative: 1 1; offset: -8 -14; }
+ text { text: "Built with Enlightenment Foundation Libraries"; font: UI_FONT; size: 10; align: 0.5 0.5; ellipsis: 1.0; } } }
+} }
+#include "eternity_widgets.edc"
+#include "eternity_analogue.edc"
+#include "eternity_world.edc"
+#include "eternity_alarm.edc"
+}

@@ -1,0 +1,81 @@
+/* Clarity: flat theme driven by Elementary color classes.
+ * Every surface is a white mask tinted by a color class, so it follows the
+ * system theme (Clarity / Clarity-Black) live. */
+#define CC(name) 255 255 255 255; color_class: name
+#define MOTION_PERIOD 2.8
+#define MOTION_DX 0
+#define MOTION_DY -2
+#define MOTION_DIM 255 255 255 55; color_class: ":fg"
+#define MOTION_LIT 255 255 255 225; color_class: ":fg"
+#define TITLE_FONT "Roboto:style=Bold"
+#define UI_FONT "Roboto"
+#define UI_FONT_BOLD "Roboto:style=Bold"
+#define MONO_FONT "Roboto"
+/* Static (read by C code, not live): mid-tones readable on dark and light. */
+#define INK_RGBA "128 150 176 255"
+#define ACCENT_RGBA "78 141 216 255"
+#define BG 255 255 255 255; color_class: ":bg"
+#define PANEL 255 255 255 255; color_class: "/bg/normal/frame"
+#define INK 255 255 255 255; color_class: ":fg"
+#define MUTED 255 255 255 255; color_class: "/fg/disabled/button"
+#define ACCENT 255 255 255 255; color_class: ":fg"
+#define BRASS 255 255 255 255; color_class: ":fg"
+#define EDGE 255 255 255 255; color_class: "/bg/normal/frame/title"
+#define ENTRY_STYLE "font=Roboto font_size=12 color=#ffffffff wrap=none"
+#define GUIDE_STYLE "font=Roboto font_size=12 color=#ffffffff wrap=none"
+#define DIAL_FILE "eternity_clarity_dial.svg"
+#define WORLD_FILE "eternity_clarity_world.svg"
+
+#define T_WINDOW 255 255 255 255; color_class: ":bg"
+#define T_PANEL 255 255 255 255; color_class: "/bg/normal/frame"
+#define T_WELL 255 255 255 255; color_class: "/bg/normal/entry"
+#define T_WELL_FOCUS 255 255 255 255; color_class: "/bg/normal/frame"
+#define T_BUTTON 255 255 255 255; color_class: "/bg/normal/button"
+#define T_BUTTON_HOVER 255 255 255 255; color_class: "/bg/normal/frame/title"
+#define T_BUTTON_PRESSED 255 255 255 255; color_class: "/bg/pressed/button"
+#define T_ITEM 255 255 255 255; color_class: "/bg/normal/button"
+#define T_ITEM_SELECTED 255 255 255 255; color_class: "/bg/normal/entry/selection"
+#define T_THUMB 255 255 255 255; color_class: "/bg/normal/frame/title"
+#define T_TEXT 255 255 255 255; color_class: "/fg/normal/button"
+#define T_TEXT_GUIDE 255 255 255 255; color_class: "/fg/disabled/button"
+#define SELECTION 255 255 255 255; color_class: "/bg/normal/entry/selection"
+#define ICON_HOVER 255 255 255 255; color_class: ":fg"
+#define T_SELECTED 255 255 255 255; color_class: ":selected"
+#define DECOR_BAR 255 255 255 0
+
+images {
+ image: "eternity_motion.svg" COMP;
+ image: "eternity_display.svg" COMP;
+ image: WORLD_FILE COMP;
+ image: "eternity_panel.svg" COMP;
+ image: "eternity_button.svg" COMP;
+ image: "eternity_hover.svg" COMP;
+ image: "eternity_pressed.svg" COMP;
+ image: "eternity_window.svg" COMP;
+ image: "eternity_header.svg" COMP;
+ image: "eternity_icon_menu.svg" COMP;
+ image: "eternity_icon_minimize.svg" COMP;
+ image: "eternity_icon_maximize.svg" COMP;
+ image: "eternity_icon_close.svg" COMP;
+ image: "eternity_icon_grip.svg" COMP;
+ image: "eternity_icon_clock.svg" COMP;
+ image: "eternity_icon_alarm.svg" COMP;
+ image: "eternity_icon_world.svg" COMP;
+ image: "eternity_icon_add.svg" COMP;
+ image: "eternity_icon_info.svg" COMP;
+ image: "eternity_icon_power.svg" COMP;
+ image: "eternity_icon_digital.svg" COMP;
+ image: "eternity_icon_analogue.svg" COMP;
+ image: "eternity_icon_moon.svg" COMP;
+ image: "eternity_icon_leaf.svg" COMP;
+ image: "eternity_icon_play.svg" COMP;
+ image: "eternity_icon_stop.svg" COMP;
+ image: "eternity_icon_sun.svg" COMP;
+
+ vector: DIAL_FILE;
+ vector: "eternity_hour.svg";
+ vector: "eternity_minute.svg";
+ vector: "eternity_second.svg";
+ vector: "eternity_pin.svg";
+}
+#include "../shared/eternity_common.edc"

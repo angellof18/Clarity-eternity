@@ -1,0 +1,13 @@
+data/eternity.desktop.in
+src/bin/eternity_main.c
+src/lib/eternity_about.c
+src/lib/eternity_alarm.c
+src/lib/eternity_analogue.c
+src/lib/eternity_clock.c
+src/lib/eternity_config.c
+src/lib/eternity_menu.c
+src/lib/eternity_popup.c
+src/lib/eternity_theme.c
+src/lib/eternity_timezone.c
+src/lib/eternity_ui.c
+src/lib/eternity_world.c

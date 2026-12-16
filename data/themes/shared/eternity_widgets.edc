@@ -1,0 +1,338 @@
+/* Application-owned popup and menu shells. */
+group { name: "eternity/popup"; min: 300 100;
+ parts {
+  part { name: "edge"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: T_PANEL;
+  image { normal: "eternity_panel.svg"; border: 16 16 16 16; }
+   } }
+  part { name: "surface"; type: RECT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; color: DECOR_BAR; offset_scale: 1;
+ rel1.offset: 20 0; rel2 { relative: 0 0; offset: 58 1; } } }
+#include "eternity_alert_parts.edc"
+  part { name: "eternity.title"; type: TEXT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; color: INK;
+    rel1.offset: 16 8; rel2 { relative: 1 0; offset: -17 44; }
+    text { font: UI_FONT_BOLD; size: 16; align: 0 0.5; min: 0 1; } }
+   description { state: "with_close" 0.0; inherit: "default" 0.0;
+    rel2.offset: -58 44; } }
+  part { name: "eternity.close"; type: SWALLOW; scale: 1;
+   description { state: "default" 0.0; offset_scale: 1;
+    rel1 { relative: 1 0; offset: -50 9; }
+    rel2 { relative: 1 0; offset: -17 42; } } }
+  part { name: "eternity.content"; type: SWALLOW; scale: 1;
+   description { state: "default" 0.0; offset_scale: 1;
+    rel1.offset: 16 52; rel2.offset: -17 -17; } }
+ }
+ programs {
+#include "eternity_alert_programs.edc"
+  program { signal: "eternity,close,show"; source: "eternity";
+   action: STATE_SET "with_close" 0.0; target: "eternity.title"; }
+ }
+}
+
+group { name: "eternity/menu"; inherit: "eternity/popup"; min: 220 100; }
+
+group { name: "elm/notify/center/eternity";
+ parts { part { name: "elm.swallow.content"; type: SWALLOW;
+  description { state: "default" 0.0; } } }
+}
+group { name: "elm/notify/top_left/eternity";
+ parts { part { name: "elm.swallow.content"; type: SWALLOW; scale: 1;
+  description { state: "default" 0.0; offset_scale: 1;
+   rel1.offset: 8 46; rel2.offset: -9 -9; } } }
+}
+group { name: "elm/notify/block_events/eternity";
+ parts { part { name: "block"; type: RECT;
+  description { state: "default" 0.0; color: 0 0 0 110; } } }
+ programs { program { signal: "mouse,clicked,1"; source: "block";
+  action: SIGNAL_EMIT "elm,action,click" "elm"; } }
+}
+
+group { name: "elm/button/base/eternity"; min: 80 34;
+ parts {
+  part { name: "surface"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; color: T_BUTTON; image { normal: "eternity_button.svg"; border: 12 12 12 12; } }
+ description { state: "over" 0.0; inherit: "default" 0.0; color: T_BUTTON_HOVER; image.normal: "eternity_hover.svg"; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; color: T_BUTTON_PRESSED; image.normal: "eternity_pressed.svg"; }
+ description { state: "disabled" 0.0; inherit: "default" 0.0; color: 255 255 255 100; } }
+  part { name: "selected"; type: RECT; mouse_events: 0; scale: 1;
+   description { state: "default" 0.0; visible: 1; color: 0 0 0 0;
+    offset_scale: 1; rel1 { relative: 0 1; offset: 12 -3; } rel2.offset: -13 -2; }
+   description { state: "on" 0.0; inherit: "default" 0.0; visible: 1; color: T_SELECTED; } }
+  part { name: "elm.text"; type: TEXT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; color: INK;
+    rel1.offset: 12 7; rel2.offset: -13 -8;
+    text { font: UI_FONT; size: 12; min: 1 1; align: 0 0.5; } }
+   description { state: "disabled" 0.0; inherit: "default" 0.0; color: MUTED; } }
+  part { name: "event"; type: RECT; ignore_flags: ON_HOLD;
+   description { state: "default" 0.0; color: 0 0 0 0; }
+   description { state: "disabled" 0.0; inherit: "default" 0.0; visible: 0; } }
+ }
+ programs {
+  program { signal: "eternity,unselected"; source: "eternity"; action: STATE_SET "default" 0.0; target: "selected"; transition: SINUSOIDAL 0.18; }
+  program { signal: "eternity,selected"; source: "eternity"; action: STATE_SET "on" 0.0; target: "selected"; transition: SINUSOIDAL 0.18; }
+  program { signal: "mouse,in"; source: "event"; action: STATE_SET "over" 0.0; target: "surface"; transition: SINUSOIDAL 0.1; }
+  program { signal: "mouse,out"; source: "event"; action: STATE_SET "default" 0.0; target: "surface"; transition: SINUSOIDAL 0.1; }
+  program { signal: "mouse,down,1"; source: "event"; action: SIGNAL_EMIT "elm,action,press" "elm"; after: "press"; }
+  program { name: "press"; action: STATE_SET "pressed" 0.0; target: "surface"; transition: SINUSOIDAL 0.1; }
+  program { signal: "mouse,up,1"; source: "event"; action: SIGNAL_EMIT "elm,action,unpress" "elm"; after: "release"; }
+  program { name: "release"; action: STATE_SET "default" 0.0; target: "surface"; transition: SINUSOIDAL 0.1; }
+  program { signal: "mouse,clicked,1"; source: "event"; action: SIGNAL_EMIT "elm,action,click" "elm"; }
+  program { signal: "elm,action,focus_highlight,show"; source: "elm"; action: STATE_SET "over" 0.0; target: "surface"; transition: SINUSOIDAL 0.1; }
+  program { signal: "elm,action,focus_highlight,hide"; source: "elm"; action: STATE_SET "default" 0.0; target: "surface"; transition: SINUSOIDAL 0.1; }
+  program { signal: "elm,state,disabled"; source: "elm"; action: STATE_SET "disabled" 0.0; targets: "surface" "event" "elm.text"; }
+  program { signal: "elm,state,enabled"; source: "elm"; action: STATE_SET "default" 0.0; targets: "surface" "event" "elm.text"; }
+ }
+}
+group { name: "elm/label/base/eternity";
+ alias: "elm/label/base/tooltip/default";
+ styles { style { name: "label"; base: ENTRY_STYLE; } }
+ parts { part { name: "elm.text"; type: TEXTBLOCK; scale: 1; mouse_events: 0;
+  description { state: "default" 0.0; color: T_TEXT; text { style: "label"; min: 1 1; } } } }
+}
+group { name: "elm/entry/base-single/eternity";
+ alias: "elm/entry/base-single/spinner/eternity";
+ styles {
+  style { name: "entry"; base: ENTRY_STYLE; }
+  style { name: "guide"; base: GUIDE_STYLE; }
+ }
+ parts {
+  part { name: "surface"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: T_WELL;
+  image { normal: "eternity_button.svg"; border: 12 12 12 12; }
+   }  description { state: "focused" 0.0; inherit: "default" 0.0; color: T_WELL_FOCUS; image.normal: "eternity_hover.svg"; } }
+  part { name: "elm.guide"; type: TEXTBLOCK; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; rel.to: "elm.text"; color: T_TEXT_GUIDE; text { style: "guide"; min: 0 1; } }
+   description { state: "hidden" 0.0; inherit: "default" 0.0; visible: 0; } }
+  part { name: "elm.text"; type: TEXTBLOCK; scale: 1; entry_mode: EDITABLE; select_mode: DEFAULT;
+   cursor_mode: BEFORE; multiline: 0;
+   source: "elm/entry/selection/eternity"; source4: "elm/entry/cursor/eternity";
+   description { state: "default" 0.0; offset_scale: 1;
+    rel1.offset: 10 7; rel2.offset: -11 -8; color: T_TEXT; text { style: "entry"; min: 0 1; } } }
+ }
+ programs {
+  program { signal: "elm,action,focus"; source: "elm"; action: STATE_SET "focused" 0.0; target: "surface"; }
+  program { signal: "elm,action,unfocus"; source: "elm"; action: STATE_SET "default" 0.0; target: "surface"; }
+
+  program { signal: "load"; source: ""; action: FOCUS_SET; target: "elm.text"; }
+  program { signal: "elm,guide,enabled"; source: "elm"; action: STATE_SET "default" 0.0; target: "elm.guide"; }
+  program { signal: "elm,guide,disabled"; source: "elm"; action: STATE_SET "hidden" 0.0; target: "elm.guide"; }
+ }
+}
+group { name: "elm/entry/selection/eternity";
+ parts { part { name: "selection"; type: RECT; mouse_events: 0;
+  description { state: "default" 0.0; color: SELECTION; } } }
+}
+group { name: "elm/entry/cursor/eternity"; min: 1 0;
+ parts { part { name: "cursor"; type: RECT; mouse_events: 0;
+  description { state: "default" 0.0; color: ACCENT; min: 1 10; } } }
+}
+group { name: "elm/genlist/item/eternity/default";
+ alias: "elm/genlist/item_odd/eternity/default";
+ alias: "elm/genlist/item_compress/eternity/default";
+ alias: "elm/genlist/item_compress_odd/eternity/default";
+ alias: "elm/genlist/item/eternity/eternity";
+ alias: "elm/genlist/item_odd/eternity/eternity";
+ alias: "elm/genlist/item_compress/eternity/eternity";
+ alias: "elm/genlist/item_compress_odd/eternity/eternity";
+ data { item: "texts" "elm.text"; }
+ parts {
+  part { name: "surface"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; min: 0 36; color: T_ITEM; image { normal: "eternity_button.svg"; border: 12 12 12 12; } }
+ description { state: "selected" 0.0; inherit: "default" 0.0; color: T_ITEM_SELECTED; image.normal: "eternity_pressed.svg"; } }
+  part { name: "elm.text"; type: TEXT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; color: INK;
+    rel1.offset: 10 7; rel2.offset: -11 -8;
+    text { font: UI_FONT; size: 12; min: 0 1; align: 0 0.5; ellipsis: 1; } } }
+  part { name: "event"; type: RECT; ignore_flags: ON_HOLD;
+   description { state: "default" 0.0; color: 0 0 0 0; } }
+ }
+ programs {
+  program { signal: "elm,state,selected"; source: "elm"; action: STATE_SET "selected" 0.0; target: "surface"; transition: SINUSOIDAL 0.1; }
+  program { signal: "elm,state,unselected"; source: "elm"; action: STATE_SET "default" 0.0; target: "surface"; transition: SINUSOIDAL 0.1; }
+ }
+}
+
+/* Shared scroll surface, clipped content and a palette-matched drag handle. */
+group { name: "elm/scroller/base/eternity";
+ alias: "elm/genlist/base/eternity";
+ parts {
+  part { name: "clip"; type: RECT; mouse_events: 0;
+   description { state: "default" 0.0; } }
+  part { name: "elm.swallow.background"; type: SWALLOW; clip_to: "clip";
+   description { state: "default" 0.0; } }
+  part { name: "elm.swallow.content"; type: SWALLOW; clip_to: "clip"; scale: 1;
+   description { state: "default" 0.0; offset_scale: 1; rel2.offset: -9 -1; } }
+  part { name: "vbar"; type: SPACER; scale: 1;
+   description { state: "default" 0.0; offset_scale: 1;
+    rel1 { relative: 1 0; offset: -6 2; } rel2.offset: -3 -3; } }
+  part { name: "elm.dragable.vbar"; type: IMAGE; scale: 1;
+   dragable { x: 0 0 0; y: 1 1 0; confine: "vbar"; }
+   description { state: "default" 0.0; visible: 0; color: T_THUMB; image { normal: "eternity_hover.svg"; border: 4 4 4 4; }
+    rel.to: "vbar"; min: 4 12; max: 4 99999; fixed: 1 0; }
+   description { state: "visible" 0.0; inherit: "default" 0.0; visible: 1; } }
+ }
+ programs {
+  program { signal: "elm,action,show,vbar"; source: "elm";
+   action: STATE_SET "visible" 0.0; target: "elm.dragable.vbar"; }
+  program { signal: "elm,action,hide,vbar"; source: "elm";
+   action: STATE_SET "default" 0.0; target: "elm.dragable.vbar"; }
+  program { signal: "mouse,down,1"; source: "elm.dragable.vbar";
+   action: SIGNAL_EMIT "elm,vbar,press" "elm"; }
+  program { signal: "mouse,up,1"; source: "elm.dragable.vbar";
+   action: SIGNAL_EMIT "elm,vbar,unpress" "elm"; }
+ }
+}
+
+/* Shared line-icon button family. Text remains available to accessibility. */
+group { name: "elm/button/base/eternity/icon"; inherit: "elm/button/base/eternity";
+ parts {
+  /* Icon actions remain unframed, including hover, press, and focus. */
+  part { name: "surface";
+   description { state: "default" 0.0; color: 255 255 255 0; }
+   description { state: "over" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+   description { state: "pressed" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+   description { state: "disabled" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+  }
+
+  part { name: "elm.text";
+   description { state: "default" 0.0; rel1.offset: 40 7; text.min: 1 1; text.ellipsis: 1; }
+   description { state: "disabled" 0.0; inherit: "default" 0.0; color: MUTED; } }
+  part { name: "icon"; type: IMAGE; mouse_events: 0; scale: 1;
+   description { state: "default" 0.0; color: ACCENT; offset_scale: 1;
+    image.normal: "eternity_icon_clock.svg";
+    rel1 { relative: 0 0.5; offset: 12 -10; } rel2 { relative: 0 0.5; offset: 31 9; } }  description { state: "over" 0.0; inherit: "default" 0.0; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; color: INK; } }
+ }
+ programs {
+  program { signal: "mouse,in"; source: "event"; action: STATE_SET "over" 0.0; target: "icon"; }
+  program { signal: "mouse,out"; source: "event"; action: STATE_SET "default" 0.0; target: "icon"; }
+  program { signal: "mouse,down,1"; source: "event"; action: STATE_SET "pressed" 0.0; target: "icon"; }
+  program { signal: "mouse,up,1"; source: "event"; action: STATE_SET "over" 0.0; target: "icon"; }
+  program { signal: "elm,action,focus_highlight,show"; source: "elm"; action: STATE_SET "over" 0.0; target: "icon"; }
+  program { signal: "elm,action,focus_highlight,hide"; source: "elm"; action: STATE_SET "default" 0.0; target: "icon"; }
+ }
+}
+group { name: "elm/button/base/eternity/add"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_add.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_add.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_add.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/info"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_info.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_info.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_info.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/power"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_power.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_power.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_power.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/digital"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_digital.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_digital.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_digital.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/analogue"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_analogue.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_analogue.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_analogue.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/moon"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_moon.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_moon.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_moon.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/leaf"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_leaf.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_leaf.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_leaf.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/play"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_play.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_play.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_play.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/stop"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_stop.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_stop.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_stop.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/close"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_close.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_close.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_close.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/header_close";
+ inherit: "elm/button/base/eternity/close"; min: 34 34;
+ parts {
+  part { name: "elm.text";
+   description { state: "default" 0.0; visible: 0; text.min: 0 0; } }
+  part { name: "icon";
+   description { state: "default" 0.0;
+    rel1 { relative: 0.5 0.5; offset: -10 -10; }
+    rel2 { relative: 0.5 0.5; offset: 9 9; } }
+   description { state: "over" 0.0; inherit: "default" 0.0; color: ICON_HOVER; }
+   description { state: "pressed" 0.0; inherit: "default" 0.0; color: INK; } }
+ }
+}
+group { name: "elm/button/base/eternity/tab"; inherit: "elm/button/base/eternity"; min: 96 58;
+ parts {
+  /* Icon actions remain unframed, including hover, press, and focus. */
+  part { name: "surface";
+   description { state: "default" 0.0; color: 255 255 255 0; }
+   description { state: "over" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+   description { state: "pressed" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+   description { state: "disabled" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
+  }
+
+  part { name: "elm.text";
+   description { state: "default" 0.0; rel1 { relative: 0 0; offset: 4 31; }
+    rel2.offset: -5 -8; text { size: 10; align: 0.5 0.5; min: 0 1; ellipsis: 1; } } }
+  part { name: "icon"; type: IMAGE; mouse_events: 0; scale: 1;
+   description { state: "default" 0.0; color: ACCENT; offset_scale: 1;
+    image.normal: "eternity_icon_clock.svg";
+    rel1 { relative: 0.5 0; offset: -10 8; } rel2 { relative: 0.5 0; offset: 9 27; } }  description { state: "over" 0.0; inherit: "default" 0.0; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; color: INK; } }
+ }
+ programs {
+  program { signal: "mouse,in"; source: "event"; action: STATE_SET "over" 0.0; target: "icon"; }
+  program { signal: "mouse,out"; source: "event"; action: STATE_SET "default" 0.0; target: "icon"; }
+  program { signal: "mouse,down,1"; source: "event"; action: STATE_SET "pressed" 0.0; target: "icon"; }
+  program { signal: "mouse,up,1"; source: "event"; action: STATE_SET "over" 0.0; target: "icon"; }
+  program { signal: "elm,action,focus_highlight,show"; source: "elm"; action: STATE_SET "over" 0.0; target: "icon"; }
+  program { signal: "elm,action,focus_highlight,hide"; source: "elm"; action: STATE_SET "default" 0.0; target: "icon"; }
+ }
+}
+group { name: "elm/button/base/eternity/tab/clock"; inherit: "elm/button/base/eternity/tab";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_clock.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_clock.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_clock.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/tab/alarm"; inherit: "elm/button/base/eternity/tab";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_alarm.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_alarm.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_alarm.svg"; color: INK; } } }
+}
+group { name: "elm/button/base/eternity/tab/world"; inherit: "elm/button/base/eternity/tab";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_world.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_world.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_world.svg"; color: INK; } } }
+}
+
+/* Map tooltip uses the same bordered surface and readable palette. */
+group { name: "elm/tooltip/base/eternity";
+ parts {
+  part { name: "surface"; type: IMAGE; mouse_events: 0;
+   description { state: "default" 0.0; color: T_PANEL; image { normal: "eternity_panel.svg"; border: 16 16 16 16; } } }
+  part { name: "elm.swallow.content"; type: SWALLOW; scale: 1;
+   description { state: "default" 0.0; offset_scale: 1;
+    rel1.offset: 12 10; rel2.offset: -13 -11; } }
+ }
+}
+
+group { name: "elm/button/base/eternity/world"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_world.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_world.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_world.svg"; color: INK; } } }
+}
