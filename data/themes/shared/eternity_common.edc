@@ -127,15 +127,26 @@ part { name: "title"; type: TEXT; mouse_events: 0; scale: 1;
  description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: INK;
  rel1 { relative: 0 0; offset: 60 0; }
  rel2 { relative: 1 0; offset: -130 49; }
- text { text: "ETERNITY"; font: TITLE_FONT; size: 14; align: 0 0.5; ellipsis: 1.0; } } }
+ text { text: "ETERNITY"; font: TITLE_FONT; size: 14; align: 0 0.5; ellipsis: 1.0; } }  description { state: "native" 0.0; inherit: "default" 0.0; visible: 0; }
+}
+part { name: "menu.origin"; type: RECT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; color: 0 0 0 0;
+  rel1 { relative: 0 0; offset: 0 0; } rel2 { relative: 0 0; offset: 0 0; } }
+ description { state: "native" 0.0; inherit: "default" 0.0;
+  rel1 { relative: 1 0; offset: -56 0; } rel2 { relative: 1 0; offset: -56 0; } }
+}
+part { name: "motion.clip"; type: RECT; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; rel.to: "background"; color: 255 255 255 255; }
+ description { state: "native" 0.0; inherit: "default" 0.0; visible: 0; }
+}
 part { name: "menu"; type: IMAGE; scale: 1; mouse_events: 1;
- description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: 255 255 255 0; image { normal: "eternity_hover.svg"; border: 10 10 10 10; }
+ description { state: "default" 0.0; rel.to: "menu.origin"; offset_scale: 1; color: 255 255 255 0; image { normal: "eternity_hover.svg"; border: 10 10 10 10; }
  rel1 { relative: 0 0; offset: 8 4; }
  rel2 { relative: 0 0; offset: 48 39; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
  description { state: "pressed" 0.0; inherit: "hover" 0.0; image.normal: "eternity_pressed.svg"; } }
 
 part { name: "menu-text"; type: IMAGE; mouse_events: 0; scale: 1;
- description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: INK;
+ description { state: "default" 0.0; rel.to: "menu.origin"; offset_scale: 1; color: INK;
   image { normal: "eternity_icon_menu.svg";  }
   rel1.offset: 18 14; rel2 { relative: 0 0; offset: 37 33; } }  description { state: "hover" 0.0; inherit: "default" 0.0; color: ACCENT; }
  description { state: "pressed" 0.0; inherit: "default" 0.0; color: BRASS; } }
@@ -179,7 +190,8 @@ part { name: "close-text"; type: IMAGE; mouse_events: 0; scale: 1;
  description { state: "pressed" 0.0; inherit: "default" 0.0; color: BRASS; }  description { state: "native" 0.0; inherit: "default" 0.0; visible: 0; }
 }
 part { name: "eternity.content"; type: SWALLOW; scale: 1;
- description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; rel1.offset: 14 64; rel2.offset: -15 -20; } }
+ description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; rel1.offset: 14 64; rel2.offset: -15 -20; }  description { state: "native" 0.0; inherit: "default" 0.0; rel1.offset: 14 44; }
+}
 part { name: "grip"; type: IMAGE; mouse_events: 0; scale: 1;
  description { state: "default" 0.0; rel.to: "background"; offset_scale: 1; color: MUTED;
   image { normal: "eternity_icon_grip.svg";  }
@@ -197,6 +209,8 @@ program { signal: "eternity,maximized"; source: "eternity";
 program { signal: "eternity,restored"; source: "eternity";
  action: STATE_SET "default" 0.0; target: "background"; target: "eternity.shadow"; target: "maximized.fill";
 }
+program { signal: "eternity,native"; source: "eternity";
+ action: STATE_SET "native" 0.0; target: "title"; target: "menu.origin"; target: "motion.clip"; target: "eternity.content"; }
 program { signal: "eternity,native"; source: "eternity";
  action: STATE_SET "maximized" 0.0; target: "background"; target: "eternity.shadow"; target: "maximized.fill"; }
 program { signal: "eternity,native"; source: "eternity";
