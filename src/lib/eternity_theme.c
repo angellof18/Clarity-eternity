@@ -33,7 +33,20 @@ eternity_theme_window_state_update(void *data, Evas_Object *window, void *event 
 {
    Eternity *app = data;
    Evas_Object *edje = elm_layout_edje_get(app->frame);
+   /* The clarity theme uses the window manager's decorations. */
+   Eina_Bool native = app->config && app->config->theme &&
+                      !strcmp(app->config->theme, "clarity");
 
+   elm_win_borderless_set(window, !native);
+   if (native)
+      {
+         elm_win_alpha_set(window, EINA_FALSE);
+         elm_layout_signal_emit(app->frame, "eternity,native", "eternity");
+         edje_object_message_signal_process(edje);
+         ecore_evas_shadow_geometry_set(ecore_evas_ecore_evas_get(evas_object_evas_get(window)),
+                                        0, 0, 0, 0);
+         return;
+      }
    elm_win_alpha_set(window, edje_object_part_exists(edje, "eternity.shadow"));
    Eina_Bool expanded = elm_win_maximized_get(window) || elm_win_fullscreen_get(window);
    elm_layout_signal_emit(app->frame, expanded ?
@@ -121,6 +134,7 @@ eternity_theme_set(Eternity *app, const char *name)
    app->theme_path = path;
    free((void *)app->config->theme);
    app->config->theme = theme;
+   eternity_theme_window_state_update(app, app->win, NULL);
    if (app->dialog) evas_object_del(app->dialog);
    if (app->menu) evas_object_del(app->menu);
    if (app->about)

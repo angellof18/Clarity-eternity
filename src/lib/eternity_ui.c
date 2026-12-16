@@ -327,7 +327,8 @@ eternity_ui_add(Eternity *app)
    elm_theme_extension_add(app->theme, app->theme_path);
    elm_object_theme_set(app->win, app->theme);
    eternity_color_classes_sync(app);
-   elm_win_borderless_set(app->win, EINA_TRUE);
+   elm_win_borderless_set(app->win, !(app->config->theme &&
+                                       !strcmp(app->config->theme, "clarity")));
    evas_object_smart_callback_add(app->win, "delete,request", eternity_ui_quit, app);
 
    app->frame = elm_layout_add(app->win);
@@ -348,6 +349,7 @@ eternity_ui_add(Eternity *app)
 
    evas_object_event_callback_add(app->frame, EVAS_CALLBACK_RESIZE,
                                   eternity_theme_shadow_geometry_update, NULL);
+   eternity_theme_window_state_update(app, app->win, NULL);
    evas_object_smart_callback_add(app->win, "maximized", eternity_theme_window_state_update, app);
    evas_object_smart_callback_add(app->win, "unmaximized", eternity_theme_window_state_update, app);
    evas_object_smart_callback_add(app->win, "fullscreen", eternity_theme_window_state_update, app);
