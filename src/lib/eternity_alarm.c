@@ -413,7 +413,7 @@ _eternity_alarm_pm_clicked(void *data, Evas_Object *object, void *info EINA_UNUS
    Eina_Bool pm = !evas_object_data_get(app->scheduled_hours, "pm");
 
    evas_object_data_set(app->scheduled_hours, "pm", pm ? (void *)1 : NULL);
-   elm_object_text_set(object, pm ? _("PM") : _("AM"));
+   elm_object_text_set(object, pm ? "PM" : "AM");
 }
 
 void
@@ -436,6 +436,7 @@ eternity_alarm_hour_format_update(Eternity *app)
             {
                button = elm_button_add(box);
                elm_object_style_set(button, "eternity");
+               evas_object_size_hint_min_set(button, ELM_SCALE_SIZE(64), 0);
                evas_object_size_hint_weight_set(button, EVAS_HINT_EXPAND, 0);
                evas_object_size_hint_align_set(button, EVAS_HINT_FILL, 0.5);
                evas_object_smart_callback_add(button, "clicked", _eternity_alarm_pm_clicked, app);
@@ -445,10 +446,10 @@ eternity_alarm_hour_format_update(Eternity *app)
          evas_object_data_set(hours, "mode12", (void *)1);
          evas_object_data_set(hours, "pm", hour >= 12 ? (void *)1 : NULL);
          elm_spinner_value_set(hours, hour % 12 ? hour % 12 : 12);
-         elm_object_text_set(button, hour >= 12 ? _("PM") : _("AM"));
          elm_object_disabled_set(button, elm_object_disabled_get(hours));
-         elm_box_pack_after(box, button, hours);
+         elm_box_pack_end(box, button);
          evas_object_show(button);
+         elm_object_text_set(button, hour >= 12 ? "PM" : "AM");
       }
    else
       {
@@ -602,9 +603,9 @@ eternity_alarm_view_add(Eternity *app)
    app->scheduled_hours
        = _eternity_alarm_spinner_add(time, _("%02.0f h"), 23, app->config->scheduled_hour);
    evas_object_data_set(app->scheduled_hours, "time-box", time);
-   eternity_alarm_hour_format_update(app);
    app->scheduled_minutes
        = _eternity_alarm_spinner_add(time, _("%02.0f m"), 59, app->config->scheduled_minute);
+   eternity_alarm_hour_format_update(app);
    elm_box_pack_end(body, time);
    evas_object_show(time);
    _eternity_alarm_actions_add(app, panel, body, EINA_TRUE);
