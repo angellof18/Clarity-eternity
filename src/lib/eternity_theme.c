@@ -254,5 +254,6 @@ eternity_hour12_set(Eternity *app, Eina_Bool hour12)
 {
    if (app->menu) evas_object_del(app->menu);
    app->config->hour12 = !!hour12;
+   eternity_alarm_hour_format_update(app);
    eternity_ui_save(app);
 }
