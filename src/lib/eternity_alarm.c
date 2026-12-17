@@ -154,6 +154,7 @@ _eternity_alarm_status_update(Eternity *app)
          elm_object_text_set(app->alarm_status, text);
 
          active = app->config->alarm_deadline > 0;
+         eternity_theme_button_active_set(evas_object_data_get(app->win, "start-timer"), active);
          elm_object_disabled_set(app->alarm_hours, active);
          elm_object_disabled_set(app->alarm_minutes, active);
          elm_object_disabled_set(app->alarm_seconds, active);
@@ -174,6 +175,7 @@ _eternity_alarm_status_update(Eternity *app)
          elm_object_text_set(app->scheduled_status, text);
 
          active = app->config->scheduled_deadline > 0;
+         eternity_theme_button_active_set(evas_object_data_get(app->win, "start-scheduled"), active);
          elm_object_disabled_set(app->scheduled_hours, active);
          elm_object_disabled_set(app->scheduled_minutes, active);
       }
@@ -440,6 +442,17 @@ _eternity_alarm_panel_add(Eternity *app, const char *title, Evas_Object **body)
 }
 
 static void
+_eternity_alarm_start_deleted(void *data, Evas *evas EINA_UNUSED, Evas_Object *obj,
+                              void *info EINA_UNUSED)
+{
+   Eternity *app = data;
+   const char *slot = evas_object_data_get(obj, "slot");
+
+   if (slot && app->win && evas_object_data_get(app->win, slot) == obj)
+      evas_object_data_del(app->win, slot);
+}
+
+static void
 _eternity_alarm_actions_add(Eternity *app, Evas_Object *panel, Evas_Object *body,
                             Eina_Bool scheduled)
 {
@@ -461,6 +474,18 @@ _eternity_alarm_actions_add(Eternity *app, Evas_Object *panel, Evas_Object *body
          elm_object_text_set(button,
                              i ? _("Cancel") : (scheduled ? _("Set alarm") : _("Start timer")));
          evas_object_data_set(panel, i ? "stop" : "start", button);
+         if (!i)
+            {
+               const char *slot = scheduled ? "start-scheduled" : "start-timer";
+
+               evas_object_data_set(button, "slot", slot);
+               evas_object_data_set(app->win, slot, button);
+               evas_object_event_callback_add(button, EVAS_CALLBACK_DEL,
+                                              _eternity_alarm_start_deleted, app);
+               eternity_theme_button_active_set(button, scheduled
+                                                ? app->config->scheduled_deadline > 0
+                                                : app->config->alarm_deadline > 0);
+            }
          evas_object_size_hint_weight_set(button, EVAS_HINT_EXPAND, 0);
          evas_object_size_hint_align_set(button, EVAS_HINT_FILL, 0.5);
 

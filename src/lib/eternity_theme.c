@@ -218,3 +218,25 @@ eternity_color_classes_sync(Eternity *app)
            n, (unsigned int)EINA_C_ARRAY_LENGTH(names));
    evas_object_del(probe);
 }
+
+/* Paint a button's icon and text with the theme's :selected colour while "active",
+ * by overriding the :fg colour class on that button only (clarity theme). */
+void
+eternity_theme_button_active_set(Evas_Object *button, Eina_Bool active)
+{
+   Evas_Object *edje;
+   int r, g, b, a, r2, g2, b2, a2, r3, g3, b3, a3;
+
+   if (!button) return;
+   edje = elm_layout_edje_get(button);
+   if (!edje) return;
+   if (!active)
+      {
+         edje_object_color_class_del(edje, ":fg");
+         return;
+      }
+   if (edje_color_class_get(":selected", &r, &g, &b, &a, &r2, &g2, &b2, &a2,
+                            &r3, &g3, &b3, &a3))
+      edje_object_color_class_set(edje, ":fg", r, g, b, a, r2, g2, b2, a2,
+                                  r3, g3, b3, a3);
+}

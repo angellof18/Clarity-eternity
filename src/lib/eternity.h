@@ -92,4 +92,5 @@ eternity_theme_window_state_update(void *data, Evas_Object *window, void *event)
 Eina_Bool
 eternity_theme_set(Eternity *app, const char *name);
 void eternity_color_classes_sync(Eternity *app);
+void eternity_theme_button_active_set(Evas_Object *button, Eina_Bool active);
 #endif
