@@ -306,6 +306,7 @@ eternity_ui_add(Eternity *app)
       }
 
    /* The themed shadow needs a transparent canvas behind the frame. */
+   elm_config_scroll_thumbscroll_enabled_set(EINA_FALSE);
    app->win = elm_win_add(NULL, "eternity", ELM_WIN_BASIC);
    if (!app->win)
       {
