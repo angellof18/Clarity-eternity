@@ -211,6 +211,9 @@ program { signal: "eternity,restored"; source: "eternity";
 }
 program { signal: "eternity,native"; source: "eternity";
  action: STATE_SET "native" 0.0; target: "title"; target: "menu.origin"; target: "motion.clip"; target: "eternity.content"; }
+/* native reset */
+program { signal: "eternity,restored"; source: "eternity"; action: STATE_SET "default" 0.0; target: "title"; target: "minimize"; target: "minimize-text"; target: "maximize"; target: "maximize-text"; target: "close"; target: "close-text"; target: "grip"; target: "drag"; target: "resize"; target: "menu.origin"; target: "motion.clip"; target: "eternity.content"; }
+program { signal: "eternity,maximized"; source: "eternity"; action: STATE_SET "default" 0.0; target: "title"; target: "minimize"; target: "minimize-text"; target: "maximize"; target: "maximize-text"; target: "close"; target: "close-text"; target: "grip"; target: "drag"; target: "resize"; target: "menu.origin"; target: "motion.clip"; target: "eternity.content"; }
 program { signal: "eternity,native"; source: "eternity";
  action: STATE_SET "maximized" 0.0; target: "background"; target: "eternity.shadow"; target: "maximized.fill"; }
 program { signal: "eternity,native"; source: "eternity";
