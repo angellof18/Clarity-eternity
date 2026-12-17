@@ -240,3 +240,10 @@ eternity_theme_button_active_set(Evas_Object *button, Eina_Bool active)
       edje_object_color_class_set(edje, ":fg", r, g, b, a, r2, g2, b2, a2,
                                   r3, g3, b3, a3);
 }
+
+Eina_Bool
+eternity_theme_native_get(Eternity *app)
+{
+   return app && app->config && app->config->theme &&
+          !strcmp(app->config->theme, "clarity");
+}

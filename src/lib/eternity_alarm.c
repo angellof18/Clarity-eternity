@@ -326,8 +326,13 @@ _eternity_alarm_tick(void *data)
 
          elm_layout_signal_emit(app->frame, "eternity,alarm,ring", "eternity");
          elm_win_urgent_set(app->win, EINA_TRUE);
-         elm_win_iconified_set(app->win, EINA_FALSE);
-         elm_win_raise(app->win);
+         /* Native-decoration theme: a window restored by the app can come back unpainted,
+          * so a minimized window is left alone and only its task button flashes. */
+         if (!(eternity_theme_native_get(app) && elm_win_iconified_get(app->win)))
+            {
+               elm_win_iconified_set(app->win, EINA_FALSE);
+               elm_win_raise(app->win);
+            }
       }
 
    if (app->alarm_ringing && now >= app->alarm_repeat)
