@@ -123,7 +123,9 @@ eternity_popup_add(Eternity *app, const char *title, Eina_Bool menu)
 
    elm_object_theme_set(popup, app->theme);
    elm_object_style_set(popup, "eternity");
-   elm_notify_align_set(popup, menu ? 0.0 : 0.5, menu ? 0.0 : 0.5);
+   { Eina_Bool native = app->config->theme && !strcmp(app->config->theme, "clarity");
+      double a = (menu && !native) ? 0.0 : 0.5;
+      elm_notify_align_set(popup, a, a); }
    elm_notify_allow_events_set(popup, EINA_FALSE);
    evas_object_smart_callback_add(popup, "block,clicked", eternity_popup_close, popup);
    evas_object_event_callback_add(popup, EVAS_CALLBACK_KEY_DOWN, _eternity_popup_key, popup);
