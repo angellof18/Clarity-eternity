@@ -79,6 +79,7 @@ void
 eternity_popup_close(void *data, Evas_Object *obj, void *info);
 void
 eternity_mode_set(Eternity *app, Eina_Bool analogue);
+void eternity_hour12_set(Eternity *app, Eina_Bool hour12);
 void
 eternity_menu_show(Eternity *app);
 void

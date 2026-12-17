@@ -12,6 +12,7 @@ typedef struct
 {
    int version, width, height;
    int analogue;
+   int hour12;
    int world_view, alarms_view;
    int timer_seconds;
    double alarm_deadline, scheduled_deadline;

@@ -168,7 +168,10 @@ _eternity_alarm_status_update(Eternity *app)
             {
                deadline = (time_t)app->config->scheduled_deadline;
                if (eternity_localtime(&deadline, &local))
-                  strftime(text, sizeof(text), _("Next alarm: %a %d %b, %H:%M %Z"), &local);
+                  strftime(text, sizeof(text),
+                           app->config->hour12 ? _("Next alarm: %a %d %b, %I:%M %p %Z")
+                                               : _("Next alarm: %a %d %b, %H:%M %Z"),
+                           &local);
                else snprintf(text, sizeof(text), "%s", _("Alarm is set"));
             }
          else snprintf(text, sizeof(text), "%s", _("Choose a time • local time, 24-hour clock"));

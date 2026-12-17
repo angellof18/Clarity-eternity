@@ -43,7 +43,7 @@ _eternity_ui_tick(void *data)
 
          clock->last_second = second;
          clock->time_valid = EINA_TRUE;
-         strftime(text, sizeof(text), "%H:%M:%S", &clock->time);
+         strftime(text, sizeof(text), app->config->hour12 ? "%I:%M:%S %p" : "%H:%M:%S", &clock->time);
          elm_object_part_text_set(clock->layout, "eternity.time", text);
          strftime(text, sizeof(text), _("%a, %d %b %Y"), &clock->time);
          elm_object_part_text_set(clock->layout, "eternity.date", text);

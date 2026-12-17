@@ -51,6 +51,7 @@ eternity_config_init(void)
    FIELD(height, EET_T_INT);
    FIELD(theme, EET_T_STRING);
    FIELD(analogue, EET_T_INT);
+   FIELD(hour12, EET_T_INT);
    FIELD(world_view, EET_T_INT);
    FIELD(alarms_view, EET_T_INT);
    FIELD(timer_seconds, EET_T_INT);
@@ -175,6 +176,7 @@ eternity_config_load(void)
    if (!(config->scheduled_deadline >= 0 && config->scheduled_deadline < 32503680000.0))
       config->scheduled_deadline = 0;
    config->analogue = !!config->analogue;
+   config->hour12 = !!config->hour12;
    config->world_view = !!config->world_view;
    config->alarms_view = !!config->alarms_view;
    if (config->width < 360 || config->width > 4096) config->width = 480;

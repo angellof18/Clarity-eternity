@@ -247,3 +247,12 @@ eternity_theme_native_get(Eternity *app)
    return app && app->config && app->config->theme &&
           !strcmp(app->config->theme, "clarity");
 }
+
+/* 12/24-hour clock; the clocks pick the new format on their next tick (<= 1 s). */
+void
+eternity_hour12_set(Eternity *app, Eina_Bool hour12)
+{
+   if (app->menu) evas_object_del(app->menu);
+   app->config->hour12 = !!hour12;
+   eternity_ui_save(app);
+}

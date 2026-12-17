@@ -274,6 +274,11 @@ group { name: "elm/button/base/eternity/stop"; inherit: "elm/button/base/eternit
   description { state: "default" 0.0; image.normal: "eternity_icon_stop.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_stop.svg"; color: ICON_HOVER; }
  description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_stop.svg"; color: INK; } } }
 }
+group { name: "elm/button/base/eternity/clock"; inherit: "elm/button/base/eternity/icon";
+ parts { part { name: "icon";
+  description { state: "default" 0.0; image.normal: "eternity_icon_clock.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_clock.svg"; color: ICON_HOVER; }
+ description { state: "pressed" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_clock.svg"; color: INK; } } }
+}
 group { name: "elm/button/base/eternity/close"; inherit: "elm/button/base/eternity/icon";
  parts { part { name: "icon";
   description { state: "default" 0.0; image.normal: "eternity_icon_close.svg"; }  description { state: "over" 0.0; inherit: "default" 0.0; image.normal: "eternity_icon_close.svg"; color: ICON_HOVER; }

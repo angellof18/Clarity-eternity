@@ -79,6 +79,7 @@ eternity_popup_button_add(Evas_Object *popup, const char *label, Evas_Smart_Cb c
            { N_("About Eternity"), "eternity/info" }, { N_("Quit"), "eternity/power" },
            { N_("Digital"), "eternity/digital" },     { N_("Analogue"), "eternity/analogue" },
            { N_("Atelier"), "eternity/leaf" },
+           { N_("24-hour"), "eternity/clock" },       { N_("12-hour"), "eternity/clock" },
            { N_("Close"), "eternity/close" },         { N_("Cancel"), "eternity/close" },
            { N_("Stop alarm"), "eternity/stop" } };
 
