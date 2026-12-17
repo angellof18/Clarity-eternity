@@ -121,12 +121,13 @@ eternity_menu_show(Eternity *app)
          evas_object_show(button);
       }
 
-   eternity_popup_label_add(actions, _("CLOCK DISPLAY"));
+   eternity_popup_label_add(actions, _("Clock display"));
    _eternity_menu_choice(app, _("Digital"), _eternity_menu_digital, !app->config->analogue);
    _eternity_menu_choice(app, _("Analogue"), _eternity_menu_analogue, app->config->analogue);
-   eternity_popup_label_add(actions, _("TIME FORMAT"));
+   eternity_popup_label_add(actions, _("Time format"));
    _eternity_menu_choice(app, _("24-hour"), _eternity_menu_hour24, !app->config->hour12);
    _eternity_menu_choice(app, _("12-hour"), _eternity_menu_hour12, app->config->hour12);
+   eternity_popup_label_add(actions, _("Application"));
    eternity_popup_button_add(app->menu, _("About Eternity"), _eternity_menu_about, app);
    eternity_popup_button_add(app->menu, _("Quit"), eternity_ui_quit, app);
    eternity_popup_show(app->menu);
