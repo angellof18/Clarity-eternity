@@ -125,7 +125,13 @@ group { name: "elm/entry/selection/eternity";
 }
 group { name: "elm/entry/cursor/eternity"; min: 1 0;
  parts { part { name: "cursor"; type: RECT; mouse_events: 0;
-  description { state: "default" 0.0; color: ACCENT; min: 1 10; } } }
+  description { state: "default" 0.0; color: ACCENT; min: 1 10; visible: 0; }
+  description { state: "visible" 0.0; inherit: "default" 0.0; visible: 1; } } }
+ programs {
+  program { signal: "elm,action,focus"; source: "elm"; action: STATE_SET "visible" 0.0; target: "cursor"; }
+  program { signal: "elm,action,show,cursor"; source: "elm"; action: STATE_SET "visible" 0.0; target: "cursor"; }
+  program { signal: "elm,action,unfocus"; source: "elm"; action: STATE_SET "default" 0.0; target: "cursor"; }
+ }
 }
 group { name: "elm/genlist/item/eternity/default";
  alias: "elm/genlist/item_odd/eternity/default";
