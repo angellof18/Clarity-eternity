@@ -1,3 +1,4 @@
+#define ENTRY_OUTLINE
 /* Clarity: flat theme driven by Elementary color classes.
  * Every surface is a white mask tinted by a color class, so it follows the
  * system theme (Clarity / Clarity-Black) live. */
@@ -29,7 +30,7 @@
 #define T_WINDOW 255 255 255 255; color_class: ":bg"
 #define T_PANEL 255 255 255 255; color_class: "/bg/normal/frame"
 #define T_WELL 255 255 255 255; color_class: "/bg/normal/entry"
-#define T_WELL_FOCUS 255 255 255 255; color_class: "/bg/normal/frame"
+#define T_WELL_FOCUS 255 255 255 255; color_class: "/bg/normal/entry"
 #define T_BUTTON 255 255 255 255; color_class: "/bg/normal/button"
 #define T_BUTTON_HOVER 255 255 255 255; color_class: "/bg/normal/frame/title"
 #define T_BUTTON_PRESSED 255 255 255 255; color_class: "/bg/pressed/button"
@@ -52,6 +53,7 @@ images {
  image: "eternity_hover.svg" COMP;
  image: "eternity_pressed.svg" COMP;
  image: "eternity_window.svg" COMP;
+ image: "eternity_outline.svg" COMP;
  image: "eternity_header.svg" COMP;
  image: "eternity_icon_menu.svg" COMP;
  image: "eternity_icon_minimize.svg" COMP;
