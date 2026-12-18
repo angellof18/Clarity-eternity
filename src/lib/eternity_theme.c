@@ -177,6 +177,7 @@ eternity_color_classes_sync(Eternity *app)
 {
    static const char *names[] = {
       ":bg", ":fg", ":selected", "/bg/normal/frame", "/bg/normal/frame/title", "/bg/normal/entry",
+      "/bg/selected/list/item",
       "/bg/normal/button", "/bg/pressed/button", "/bg/normal/entry/selection",
       "/fg/normal/button", "/fg/disabled/button"
    };

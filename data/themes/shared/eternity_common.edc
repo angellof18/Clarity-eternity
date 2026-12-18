@@ -11,6 +11,12 @@ efl_version: 1 26;
 #ifndef T_SELECTED
 #define T_SELECTED ACCENT
 #endif
+#ifndef T_UNDERLINE
+#define T_UNDERLINE T_SELECTED
+#endif
+#ifndef T_SEL_FILL
+#define T_SEL_FILL 0 0 0 0
+#endif
 /* Color hooks. The defaults reproduce the original artwork exactly; a theme
  * may define any of these before including this file (see clarity/). */
 #ifndef T_WINDOW

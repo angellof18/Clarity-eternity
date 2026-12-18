@@ -42,6 +42,8 @@
 #define SELECTION 255 255 255 255; color_class: "/bg/normal/entry/selection"
 #define ICON_HOVER 255 255 255 255; color_class: ":fg"
 #define T_SELECTED 255 255 255 255; color_class: ":selected"
+#define T_UNDERLINE 0 0 0 0
+#define T_SEL_FILL 255 255 255 255; color_class: "/bg/selected/list/item"
 #define DECOR_BAR 255 255 255 0
 
 images {
