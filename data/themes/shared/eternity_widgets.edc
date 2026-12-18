@@ -33,13 +33,36 @@ group { name: "eternity/popup"; min: 300 100;
 group { name: "eternity/menu"; inherit: "eternity/popup"; min: 220 100; }
 
 group { name: "elm/notify/center/eternity";
- parts { part { name: "elm.swallow.content"; type: SWALLOW;
-  description { state: "default" 0.0; } } }
+ parts {
+  part { name: "nclip"; type: RECT; mouse_events: 0;
+   description { state: "default" 0.0; color: 255 255 255 255; }
+   description { state: "start" 0.0; inherit: "default" 0.0; color: 255 255 255 0; } }
+  part { name: "elm.swallow.content"; type: SWALLOW; scale: 1; clip_to: "nclip";
+   description { state: "default" 0.0; offset_scale: 1;  }
+   description { state: "start" 0.0; inherit: "default" 0.0; rel1.offset: 0 10; rel2.offset: 0 10; } } }
+ programs {
+  /* Si la senal nunca llega, el contenido queda visible (estado default). */
+  program { name: "n_show_center"; signal: "show"; source: "";
+   action: STATE_SET "start" 0.0; targets: "nclip" "elm.swallow.content"; after: "n_in_center"; }
+  program { name: "n_in_center"; action: STATE_SET "default" 0.0;
+   targets: "nclip" "elm.swallow.content"; transition: DECELERATE 0.18; }
+ }
 }
 group { name: "elm/notify/top_left/eternity";
- parts { part { name: "elm.swallow.content"; type: SWALLOW; scale: 1;
-  description { state: "default" 0.0; offset_scale: 1;
-   rel1.offset: 8 46; rel2.offset: -9 -9; } } }
+ parts {
+  part { name: "nclip"; type: RECT; mouse_events: 0;
+   description { state: "default" 0.0; color: 255 255 255 255; }
+   description { state: "start" 0.0; inherit: "default" 0.0; color: 255 255 255 0; } }
+  part { name: "elm.swallow.content"; type: SWALLOW; scale: 1; clip_to: "nclip";
+   description { state: "default" 0.0; offset_scale: 1; rel1.offset: 8 46; rel2.offset: -9 -9; }
+   description { state: "start" 0.0; inherit: "default" 0.0; rel1.offset: 8 56; rel2.offset: -9 1; } } }
+ programs {
+  /* Si la senal nunca llega, el contenido queda visible (estado default). */
+  program { name: "n_show_top"; signal: "show"; source: "";
+   action: STATE_SET "start" 0.0; targets: "nclip" "elm.swallow.content"; after: "n_in_top"; }
+  program { name: "n_in_top"; action: STATE_SET "default" 0.0;
+   targets: "nclip" "elm.swallow.content"; transition: DECELERATE 0.18; }
+ }
 }
 group { name: "elm/notify/block_events/eternity";
  parts { part { name: "block"; type: RECT;

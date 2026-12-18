@@ -74,12 +74,12 @@ group { name: "eternity/tab/content";
  programs {
   program { name: "fade_out"; signal: "eternity,tab,out"; source: "eternity";
    action: STATE_SET "hidden" 0.0; target: "fade";
-   transition: SINUSOIDAL 0.18; after: "hidden";
+   transition: ACCELERATE 0.09; after: "hidden";
   }
   program { name: "hidden"; action: SIGNAL_EMIT "eternity,tab,hidden" "eternity"; }
   program { name: "fade_in"; signal: "eternity,tab,in"; source: "eternity";
    action: STATE_SET "default" 0.0; target: "fade";
-   transition: SINUSOIDAL 0.18; after: "shown";
+   transition: DECELERATE 0.20; after: "shown";
   }
   program { name: "shown"; action: SIGNAL_EMIT "eternity,tab,shown" "eternity"; }
   program { name: "reset"; signal: "eternity,tab,reset"; source: "eternity";
