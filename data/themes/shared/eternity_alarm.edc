@@ -2,7 +2,7 @@
 group { name: "elm/spinner/base/eternity"; min: 96 36;
  parts {
   part { name: "surface"; type: IMAGE; mouse_events: 0; scale: 1;
- description { state: "default" 0.0; offset_scale: 1; color: T_WELL;
+ description { state: "default" 0.0; offset_scale: 1; color: CLOCK_WELL;
   image { normal: "eternity_display.svg"; border: 12 12 12 12; }
    } }
   part { name: "elm.swallow.dec_button"; type: SWALLOW; scale: 1;

@@ -45,12 +45,22 @@
 #define T_UNDERLINE 0 0 0 0
 #define T_SEL_FILL 255 255 255 255; color_class: "/bg/selected/list/item"
 #define DECOR_BAR 255 255 255 0
+/* Clock cards look like Endorse's: /bg/normal/entry fill, soft :fg outline, radius 12. */
+#define CLOCK_PANEL_FILE "eternity_clarity_card.svg"
+#define CLOCK_LINE_FILE "eternity_clarity_card_line.svg"
+#define CLOCK_PANEL_BORDER 14 14 14 14
+#define CLOCK_LINE_COLOR 255 255 255 46; color_class: ":fg"
+#define CLOCK_FILL 255 255 255 255; color_class: "/bg/normal/entry"
+#define CLOCK_WELL 255 255 255 22; color_class: ":fg"
+#define CLARITY_TAB_SEL 255 255 255 255; color_class: ":selected"
 
 images {
  image: "eternity_motion.svg" COMP;
  image: "eternity_display.svg" COMP;
  image: WORLD_FILE COMP;
  image: "eternity_panel.svg" COMP;
+ image: "eternity_clarity_card.svg" COMP;
+ image: "eternity_clarity_card_line.svg" COMP;
  image: "eternity_button.svg" COMP;
  image: "eternity_hover.svg" COMP;
  image: "eternity_pressed.svg" COMP;

@@ -64,6 +64,14 @@ efl_version: 1 26;
 #ifndef DECOR_BAR
 #define DECOR_BAR BRASS
 #endif
+#ifndef CLOCK_PANEL_FILE
+#define CLOCK_PANEL_FILE "eternity_panel.svg"
+#define CLOCK_LINE_FILE "eternity_panel.svg"
+#define CLOCK_PANEL_BORDER 16 16 16 16
+#define CLOCK_LINE_COLOR 255 255 255 0
+#define CLOCK_FILL T_PANEL
+#define CLOCK_WELL T_WELL
+#endif
 images { image: "eternity_window_shadow.png" COMP; }
 collections {
 group { name: "eternity/tab/content";
@@ -288,8 +296,12 @@ program { signal: "mouse,down,1"; source: "resize"; action: SIGNAL_EMIT "eternit
 } }
 group { name: "eternity/clock"; min: 300 166; parts {
 part { name: "surface"; type: IMAGE; mouse_events: 0; scale: 1;
- description { state: "default" 0.0; offset_scale: 1; color: T_PANEL;
-  image { normal: "eternity_panel.svg"; border: 16 16 16 16; }
+ description { state: "default" 0.0; offset_scale: 1; color: CLOCK_FILL;
+  image { normal: CLOCK_PANEL_FILE; border: CLOCK_PANEL_BORDER; }
+   } }
+part { name: "line"; type: IMAGE; mouse_events: 0; scale: 1;
+ description { state: "default" 0.0; offset_scale: 1; color: CLOCK_LINE_COLOR;
+  image { normal: CLOCK_LINE_FILE; border: CLOCK_PANEL_BORDER; }
    } }
 part { name: "accent"; type: RECT; mouse_events: 0; scale: 1;
  description { state: "default" 0.0; color: DECOR_BAR; offset_scale: 1;
@@ -305,7 +317,7 @@ part { name: "eternity.zone"; type: TEXT; mouse_events: 0; scale: 1;
  rel2 { relative: 1 0; offset: -20 58; }
  text { text: "UTC"; font: UI_FONT; size: 10; align: 0 0.5; ellipsis: 1.0; } } }
 part { name: "display"; type: IMAGE; mouse_events: 0; scale: 1;
- description { state: "default" 0.0; offset_scale: 1; color: T_WELL;
+ description { state: "default" 0.0; offset_scale: 1; color: CLOCK_WELL;
   image { normal: "eternity_display.svg"; border: 8 8 8 8; }
   rel1.offset: 12 64; rel2 { relative: 1 0; offset: -13 120; } } }
 part { name: "eternity.time"; type: TEXT; mouse_events: 0; scale: 1;
