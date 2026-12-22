@@ -331,13 +331,7 @@ group { name: "elm/button/base/eternity/header_close";
 group { name: "elm/button/base/eternity/tab"; inherit: "elm/button/base/eternity"; min: 96 58;
  parts {
 #ifdef CLARITY_TAB_SEL
-  /* Selected tab: white icon and text over the :selected fill (overlay survives hover). */
-  part { name: "icon_sel"; type: IMAGE; mouse_events: 0; scale: 1;
-   description { state: "default" 0.0; color: 255 255 255 0; offset_scale: 1;
-    image.normal: "eternity_icon_clock.svg";
-    rel1 { relative: 0.5 0; offset: -10 8; } rel2 { relative: 0.5 0; offset: 9 27; } }
-   description { state: "on" 0.0; inherit: "default" 0.0; color: 255 255 255 255; }
-  }
+  /* icon_sel: see below the icon part. */
   /* Clarity: the selected tab is filled with the system :selected colour. */
   part { name: "selfill";
    description { state: "on" 0.0; color: CLARITY_TAB_SEL; }
@@ -363,6 +357,15 @@ group { name: "elm/button/base/eternity/tab"; inherit: "elm/button/base/eternity
     image.normal: "eternity_icon_clock.svg";
     rel1 { relative: 0.5 0; offset: -10 8; } rel2 { relative: 0.5 0; offset: 9 27; } }  description { state: "over" 0.0; inherit: "default" 0.0; color: ICON_HOVER; }
  description { state: "pressed" 0.0; inherit: "default" 0.0; color: INK; } }
+#ifdef CLARITY_TAB_SEL
+  /* ICONSEL-TOP: selected tab, white icon. Declared after "icon" so it is drawn above it. */
+  part { name: "icon_sel"; type: IMAGE; mouse_events: 0; scale: 1;
+   description { state: "default" 0.0; color: 255 255 255 0; offset_scale: 1;
+    image.normal: "eternity_icon_clock.svg";
+    rel1 { relative: 0.5 0; offset: -10 8; } rel2 { relative: 0.5 0; offset: 9 27; } }
+   description { state: "on" 0.0; inherit: "default" 0.0; color: 255 255 255 255; }
+  }
+#endif
  }
  programs {
   program { signal: "mouse,in"; source: "event"; action: STATE_SET "over" 0.0; target: "icon"; }
