@@ -49,8 +49,8 @@
 #define CLOCK_PANEL_FILE "eternity_clarity_card.svg"
 #define CLOCK_LINE_FILE "eternity_clarity_card_line.svg"
 #define CLOCK_PANEL_BORDER 14 14 14 14
-#define CLOCK_LINE_COLOR 255 255 255 46; color_class: ":fg"
-#define CLOCK_FILL 255 255 255 255; color_class: "/bg/normal/entry"
+#define CLOCK_LINE_COLOR 255 255 255 255; color_class: "/fg/normal/frame/separator"
+#define CLOCK_FILL 255 255 255 255; color_class: "/bg/normal/frame"
 #define CLOCK_WELL 255 255 255 22; color_class: ":fg"
 #define CLARITY_TAB_SEL 255 255 255 255; color_class: ":selected"
 

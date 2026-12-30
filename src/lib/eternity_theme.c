@@ -179,7 +179,7 @@ eternity_color_classes_sync(Eternity *app)
       ":bg", ":fg", ":selected", "/bg/normal/frame", "/bg/normal/frame/title", "/bg/normal/entry",
       "/bg/selected/list/item",
       "/bg/normal/button", "/bg/pressed/button", "/bg/normal/entry/selection",
-      "/fg/normal/button", "/fg/disabled/button"
+      "/fg/normal/button", "/fg/disabled/button", "/fg/normal/frame/separator"
    };
    static Ecore_Event_Handler *handler = NULL;
    Evas_Object *probe, *edje;
@@ -217,6 +217,15 @@ eternity_color_classes_sync(Eternity *app)
      }
    fprintf(stderr, "eternity: %d/%u color classes synced from theme\n",
            n, (unsigned int)EINA_C_ARRAY_LENGTH(names));
+   /* ETCARDS: reaplicar los overlays de palette_editor (el del -del de arriba los borra) */
+   {
+      const Eina_List *ol;
+      const Elm_Color_Overlay *ov;
+      EINA_LIST_FOREACH(elm_config_color_overlay_list_get(), ol, ov)
+        edje_color_class_set(ov->color_class, ov->color.r, ov->color.g, ov->color.b, ov->color.a,
+                             ov->outline.r, ov->outline.g, ov->outline.b, ov->outline.a,
+                             ov->shadow.r, ov->shadow.g, ov->shadow.b, ov->shadow.a);
+   }
    evas_object_del(probe);
 }
 
